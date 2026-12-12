@@ -2,7 +2,7 @@
 
 ### API Used
 
-[FortniteApi.io] https://fortniteapi.io/
+[Fortnite-API Item Shop](https://fortnite-api.com/v2/shop?language=en) provides the product catalog without an API key.
 
 ## 🛠 Technology Stack
 

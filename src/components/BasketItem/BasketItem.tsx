@@ -31,8 +31,7 @@ function BasketItem({
       >
         add_box
       </i>
-      = {price * quantity}
-      грн.
+      = {price * quantity} V-Bucks
       <span className="secondary-content">
         <i
           className="material-icons basket-delete"

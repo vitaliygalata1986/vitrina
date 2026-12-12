@@ -28,7 +28,7 @@ function GoodList() {
       </div>
       <div className="goods">
         {goods.slice(0, visibleCountProduct).map((item) => (
-          <GoodsItem key={item.mainId} {...item} />
+          <GoodsItem key={item.id} {...item} />
         ))}
       </div>
       {visibleCountProduct < goods.length ? (
@@ -48,3 +48,15 @@ function GoodList() {
 }
 
 export { GoodList };
+
+/*
+  1. Когда компонент монтируется:
+    useGetProductsQuery() триггерит запрос:
+      Делает GET-запрос к API_URL?language=en без ключа.
+  2. transformResponse преобразует data.entries в массив карточек.
+  3. Redux сохраняет результат в state.productsApi.
+  4. Хук отдает в компонент:
+    data — товары (GoodsItemProps[]),
+    isLoading — состояние загрузки,
+    isError — признак ошибки.
+*/

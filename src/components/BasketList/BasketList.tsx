@@ -21,7 +21,7 @@ function BasketList() {
       )}
 
       <li className="collection-item active">
-        Общая стоимость: {totalPrice} грн.
+        Общая стоимость: {totalPrice} V-Bucks
       </li>
       <li className="collection-item">
         <button className="btn btn-small">Оформить</button>

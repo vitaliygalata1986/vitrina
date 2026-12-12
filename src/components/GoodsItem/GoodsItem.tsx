@@ -5,26 +5,27 @@ import Button from '../Button/Button';
 import { AppDispatch } from '../../redux/store';
 
 function GoodsItem({
-  mainId,
+  id,
   displayName,
   displayDescription,
-  price,
-  displayAssets,
+  priceProduct,
+  imageUrl,
 }: GoodsItemProps) {
-  const priceProduct = price.regularPrice;
-  let imageGoods: string = '';
-  if (displayAssets && displayAssets.length > 0) {
-    imageGoods = displayAssets[0].full_background;
-  } else {
-    imageGoods = `${import.meta.env.BASE_URL}default-image.jpg`;
-  }
-
+  const fallbackImage = `${import.meta.env.BASE_URL}default-image.jpg`;
   const dispatch = useDispatch<AppDispatch>();
 
   return (
     <div className="card">
       <div className="card-image">
-        <img alt={displayName} src={imageGoods} />
+        <img
+          alt={displayName}
+          src={imageUrl || fallbackImage}
+          onError={({ currentTarget }) => {
+            if (currentTarget.getAttribute('src') !== fallbackImage) {
+              currentTarget.src = fallbackImage;
+            }
+          }}
+        />
       </div>
       <div className="card-content">
         <span className="card-title">{displayName}</span>
@@ -36,7 +37,7 @@ function GoodsItem({
           onClick={() =>
             dispatch(
               handleAddToCart({
-                id: mainId,
+                id,
                 displayName,
                 priceProduct,
               })
@@ -45,7 +46,7 @@ function GoodsItem({
         >
           Купить
         </Button>
-        <span className="right card__price">{priceProduct} грн.</span>
+        <span className="right card__price">{priceProduct} V-Bucks</span>
       </div>
     </div>
   );
